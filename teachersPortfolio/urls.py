@@ -5,6 +5,7 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('teachers.urls')), 
+    path('', include('teachers.urls')),
     path('achievements/', include('achievements.urls')),
+    path('blog/', include('blog.urls')), # Блогни улаш
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
