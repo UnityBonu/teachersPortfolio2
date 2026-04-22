@@ -1,0 +1,399 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovation College of IT and Business — Портфолио преподавателей</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="lang-wrap">
+    <input type="radio" name="lang" id="lr" checked>
+    <input type="radio" name="lang" id="lk">
+    <input type="radio" name="lang" id="le">
+    <label for="lr" class="lang-btn">RU</label>
+    <label for="lk" class="lang-btn">КЫ</label>
+    <label for="le" class="lang-btn">EN</label>
+</div>
+
+<header>
+    <a href="/" class="logo">Innovation College<em>.</em>of IT and Business</a>
+    <nav>
+        <ul class="nav">
+            <li><a href="#"><span class="ru">Преподаватели</span><span class="ky">Мугалимдер</span><span class="en">Faculty</span></a></li>
+            <li><a href="#"><span class="ru">Достижения</span><span class="ky">Жетишкендиктер</span><span class="en">Awards</span></a></li>
+            <li><a href="#"><span class="ru">Блог</span><span class="ky">Блог</span><span class="en">Blog</span></a></li>
+            <li><a href="#"><span class="ru">Контакты</span><span class="ky">Байланыш</span><span class="en">Contact</span></a></li>
+        </ul>
+    </nav>
+    <button class="btn-hdr">
+        <span class="ru">Войти</span>
+        <span class="ky">Кирүү</span>
+        <span class="en">Login</span>
+    </button>
+</header>
+
+<section style="background:var(--bg);padding-bottom:0">
+    <div class="hero">
+        <div>
+            <h1>
+                <span class="ru">Портфолио<br>преподавателей<br><em>колледжа</em></span>
+                <span class="ky">Мугалимдердин<br>портфолиосу<br><em>колледжи</em></span>
+                <span class="en">Faculty<br>Portfolio<br><em>Hub</em></span>
+            </h1>
+            <p class="hero-sub">
+                <span class="ru">Единая платформа для профессиональной деятельности преподавателей Инновационного колледжа IT и Бизнеса.</span>
+            </p>
+            <div class="hero-btns">
+                <button class="btn-primary"><span class="ru">Смотреть всех →</span></button>
+                <button class="btn-outline"><span class="ru">Войти в кабинет</span></button>
+            </div>
+        </div>
+
+        <div class="hero-mosaic">
+            {% for teacher in teachers|slice:":6" %}
+                <div class="hm-photo">
+                    <img src="{{ teacher.photo.url }}">
+                    <div class="hm-overlay">{{ teacher.full_name_ru|upper }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat-item"><div class="stat-n">{{ teachers.count }}</div><div class="stat-l"><span class="ru">Преподавателей</span></div></div>
+        <div class="stat-item"><div class="stat-n">3</div><div class="stat-l"><span class="ru">Кафедры</span></div></div>
+        <div class="stat-item"><div class="stat-n">120+</div><div class="stat-l"><span class="ru">Дисциплин</span></div></div>
+        <div class="stat-item"><div class="stat-n">240</div><div class="stat-l"><span class="ru">Выпускников</span></div></div>
+    </div>
+</section>
+
+{% if tom %}
+<section class="tom-section">
+    <div class="tom-inner">
+        <div class="tom-photo-frame">
+            <img src="{{ tom.photo.url }}" alt="{{ tom.full_name_ru }}">
+        </div>
+        <div>
+            <div class="tom-label"><span class="ru">Преподаватель месяца</span></div>
+            <div class="tom-name"><span class="ru">{{ tom.full_name_ru }}</span></div>
+            <div class="tom-meta">
+                <span class="ru">Кафедра {{ tom.department }} · {{ tom.rank }} · {{ tom.experience }} лет стажа</span>
+            </div>
+            
+            <div class="tom-stats">
+                <div class="tom-stat"><div class="tom-stat-n">{{ tom.publications }}</div><div class="tom-stat-l">публикаций</div></div>
+                <div class="tom-stat"><div class="tom-stat-n">{{ tom.rating }}</div><div class="tom-stat-l">рейтинг</div></div>
+                <div class="tom-stat"><div class="tom-stat-n">{{ tom.scopus_count }}</div><div class="tom-stat-l">Scopus</div></div>
+            </div>
+
+            <div class="tom-btns">
+                <button class="btn-white"><span class="ru">Профиль →</span></button>
+                {% if tom.telegram %}
+                <a href="https://t.me/{{ tom.telegram }}" class="btn-gw" style="text-decoration:none; display:inline-block; padding:10px 20px; border-radius:8px; background:rgba(255,255,255,0.1); color:white;">Telegram</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="section" id="teachers">
+    <div class="sec-label-sm"><span class="ru">Преподавательский состав</span></div>
+    <div class="sec-row">
+        <h2 class="sec-title"><span class="ru">Наши <em>преподаватели</em></span></h2>
+        <a href="#" class="sec-more"><span class="ru">Все профили →</span></a>
+    </div>
+
+    <div class="teachers-grid">
+        {% for teacher in teachers %}
+        <div class="teacher-card">
+            <div class="tc-photo">
+                <img src="{{ teacher.photo.url }}" alt="{{ teacher.full_name_ru }}">
+            </div>
+            <div class="tc-info">
+                <h3>{{ teacher.full_name_ru }}</h3>
+                <p>{{ teacher.department }}</p>
+                <p style="font-size: 13px; color: #666;">Стаж: {{ teacher.experience }} лет</p>
+                <button class="btn-outline" style="width: 100%; margin-top: 10px;">Подробнее</button>
+            </div>
+        </div>
+        {% empty %}
+        <p>Преподаватели пока не добавлены.</p>
+        {% endfor %}
+    </div>
+</section>
+
+    <div class="teachers-grid">
+  {% for teacher in teachers %}
+    <div class="tc">
+      <div class="tc-photo-wrap" style="background:#FAE8E3">
+         <img src="{{ teacher.photo.url }}" alt="{{ teacher.full_name_ru }}">
+        <div class="tc-initials" style="color:#C44425">{{ teacher.initials }}</div>
+        <div class="tc-badge-photo">
+          {% if teacher.is_teacher_of_month %}
+            <span class="bdg bdg-tom"> <span class="ru">Месяц</span><span class="ky">Ай</span><span class="en">Month</span></span>
+          {% endif %}
+          {% if teacher.is_phd %}
+            <span class="bdg bdg-phd">PhD</span>
+          {% endif %}
+        </div>
+        <div class="tc-dept-strip"> {{ teacher.department }}</div>
+      </div>
+      <div class="tc-body">
+        <div>
+          <div class="tc-name">
+            <span class="ru">{{ teacher.full_name_ru }}</span>
+            <span class="ky">{{ teacher.full_name_ky }}</span>
+            <span class="en">{{ teacher.full_name_en }}</span>
+          </div>
+          <div class="tc-role">
+            <span class="ru">{{ teacher.role_ru }} {{ teacher.experience }} лет</span>
+            <span class="ky">{{ teacher.role_ky }} {{ teacher.experience }} жыл</span>
+            <span class="en">{{ teacher.role_en }} {{ teacher.experience }} years</span>
+          </div>
+        </div>
+        <hr class="tc-sep">
+        <div class="tc-info">
+          <div class="tc-info-item"><em></em><span>{{ teacher.education_ru }}</span></div>
+          <div class="tc-info-item"><em></em><span><span class="ru">Каб.</span> {{ teacher.room }}</span></div>
+          <div class="tc-info-item"><em></em><span>{{ teacher.publications }} <span class="ru">публ.</span></span></div>
+          <div class="tc-info-item"><em></em><span><span class="ru">{{ teacher.schedule_ru }}</span></span></div>
+        </div>
+        <div class="tc-subjects">
+          {% for subject in teacher.get_subjects_list %}
+            <span class="subj-chip">{{ subject }}</span>
+          {% endfor %}
+        </div>
+        <div class="tc-rating">
+          <div class="stars">★★★★★</div>
+          <span class="rating-num">{{ teacher.rating }}</span>
+          <span class="rating-cnt">({{ teacher.reviews_count }} <span class="ru">отз.</span>)</span>
+        </div>
+        <div class="tc-btns">
+          <button class="btn-profile"><span class="ru">Профиль</span></button>
+          {% if teacher.telegram_link %}
+            <a href="{{ teacher.telegram_link }}" class="btn-tg"></a>
+          {% endif %}
+          {% if teacher.cv_file %}
+            <a href="{{ teacher.cv_file.url }}" class="btn-cv">CV</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<section class="section" id="achievements" style="padding-top:2.5rem">
+  <div class="sec-label-sm">
+    <span class="ru">Достижения</span>
+    <span class="ky">Жетишкендиктер</span>
+    <span class="en">Awards</span>
+  </div>
+  
+  <div class="sec-row">
+    <h2 class="sec-title">
+      <span class="ru"><em>Награды</em> колледжа</span>
+      <span class="ky">Колледждин <em>сыйлыктары</em></span>
+      <span class="en">College <em>Awards</em></span>
+    </h2>
+  </div>
+
+  <div class="ach-grid">
+    {% for ach in achievements %}
+    <div class="ach-card">
+      <div class="ach-icon {{ ach.icon_class }}"></div>
+      <div class="ach-title">
+        <span class="ru">{{ ach.title_ru }}</span>
+        <span class="ky">{{ ach.title_ky }}</span>
+        <span class="en">{{ ach.title_en }}</span>
+      </div>
+      <div class="ach-org">
+        <span class="ru">{{ ach.org_ru }}</span>
+        <span class="ky">{{ ach.org_ky }}</span>
+        <span class="en">{{ ach.org_en }}</span>
+      </div>
+      <div class="ach-year">{{ ach.year }}</div>
+    </div>
+    {% empty %}
+    <p>Достижения пока не добавлены.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" id="blog" style="padding-top:0">
+  <div class="sec-label-sm">Knowledge Hub</div>
+  <div class="sec-row">
+    <h2 class="sec-title">
+      <span class="ru">Последние <em>статьи</em></span>
+      <span class="ky">Акыркы <em>макалалар</em></span>
+      <span class="en">Latest <em>Articles</em></span>
+    </h2>
+    <a href="#" class="sec-more">
+      <span class="ru">Все →</span><span class="ky">Баары →</span><span class="en">All →</span>
+    </a>
+  </div>
+
+  <div class="blog-grid">
+    {% for post in posts %}
+    <div class="blog-card">
+      <div class="blog-cover" style="background-image: url('{{ post.image.url }}'); background-size: cover; background-position: center;"></div>
+      
+      <div class="blog-body">
+        <div class="blog-cat">
+          <span class="ru">{{ post.category_ru }}</span>
+          <span class="ky">{{ post.category_ky }}</span>
+          <span class="en">{{ post.category_en }}</span>
+        </div>
+        
+        <div class="blog-title">
+          <span class="ru">{{ post.title_ru }}</span>
+          <span class="ky">{{ post.title_ky }}</span>
+          <span class="en">{{ post.title_en }}</span>
+        </div>
+        
+        <div class="blog-meta">
+          {{ post.author }} · 
+          <span class="ru">{{ post.date_ru }}</span>
+          <span class="ky">{{ post.date_ky }}</span>
+          <span class="en">{{ post.date_en }}</span>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p>Статей пока нет.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h2><span class="ru"><em>Свяжитесь</em> с нами</span><span class="ky"><em>Биз менен</em> байланышуу</span><span class="en"><em>Get in</em> Touch</span></h2>
+      <p><span class="ru">Остались вопросы? Напишите нам — ответим в течение рабочего дня. Запишитесь на консультацию к любому из 10 преподавателей.</span><span class="ky">Суроолоруңуз барбы? Бизге жазыңыз. 10 мугалимдин каалаганына консультацияга жазылсаңыз болот.</span><span class="en">Have questions? Write to us. You can also book a consultation with any of our 10 faculty members.</span></p>
+      <div class="c-links">
+        <a href="#" class="c-link"><div class="c-link-icon"></div> г. Жалал-Абад, ул. Ахунбаева 92</a>
+        <a href="#" class="c-link"><div class="c-link-icon"></div> +996 312 XXX XXX</a>
+        <a href="#" class="c-link"><div class="c-link-icon"></div> info@innovation-college.kg</a>
+        <a href="#" class="c-link"><div class="c-link-icon"></div> @innovative_college_kg</a>
+      </div>
+    </div>
+    <div class="form-box">
+      <div class="form-row">
+        <div class="form-field"><label><span class="ru">Ваше имя</span><span class="ky">Атыңыз</span><span class="en">Your name</span></label><input type="text" placeholder="Айнура Бекова"></div>
+        <div class="form-field"><label>Email</label><input type="email" placeholder="ainura@email.com"></div>
+      </div>
+      <div class="form-field">
+        <label><span class="ru">Преподаватель</span><span class="ky">Мугалим</span><span class="en">Teacher</span></label>
+        <select>
+          <option>— <span class="ru">выберите</span><span class="ky">тандаңыз</span><span class="en">select</span> —</option>
+          <option>1. Айгерим Касымова — IT</option>
+          <option>2. Марат Джаксыбеков — IT</option>
+          <option>3. Зарина Серикова — Бизнес</option>
+          <option>4. Бекзод Азимов — IT DevOps</option>
+          <option>5. Динара Нурланова — Дизайн</option>
+          <option>6. Алишер Турсунов — Бизнес</option>
+          <option>7. Гулзат Исаева — Гуманитарные</option>
+          <option>8. Нурзат Рыскулова — IT Data</option>
+          <option>9. Эрик Жакыпов — Менеджмент</option>
+          <option>10. Айнура Абдыкадырова — Гуманитарные</option>
+        </select>
+      </div>
+      <div class="form-field"><label><span class="ru">Сообщение</span><span class="ky">Билдирүү</span><span class="en">Message</span></label><textarea placeholder="..."></textarea></div>
+      <button class="btn-submit"><span class="ru">Отправить →</span><span class="ky">Жөнөтүү →</span><span class="en">Send →</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <div>
+      <h3><span class="ru">Подпишитесь на <em>новости</em></span><span class="ky"><em>Жаңылыктарга</em> жазылуу</span><span class="en">Subscribe to <em>Updates</em></span></h3>
+      <p><span class="ru">Публикации, мастер-классы и события колледжа</span><span class="ky">Колледждин макалалары жана иш-чаралары</span><span class="en">Publications, workshops and college events</span></p>
+    </div>
+    <div class="nl-form">
+      <input type="email" placeholder="email@example.com">
+      <button><span class="ru">Подписаться</span><span class="ky">Жазылуу</span><span class="en">Subscribe</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="ft-brand">Innovation College <em>.</em>of IT and Business</div>
+      <div class="ft-desc">
+        <span class="ru">Инновационный колледж IT и Бизнеса — ведущее учебное заведение Кыргызстана в сфере цифровых технологий. 10 опытных преподавателей. 3 кафедры. 120+ дисциплин.</span>
+        <span class="ky">Инновациялык IT жана Бизнес колледжи — Кыргызстандын санарип технологиялар чөйрөсүндөгү жетекчи окуу жайы. 10 тажрыйбалуу мугалим. 3 кафедра.</span>
+        <span class="en">Innovative College IT & Business — Kyrgyzstan's leading institution in digital technology. 10 experienced faculty. 3 departments. 120+ subjects.</span>
+      </div>
+      <div class="ft-socials">
+        <a href="#" class="soc"></a>
+        <a href="#" class="soc"></a>
+        <a href="#" class="soc"></a>
+        <a href="#" class="soc"></a>
+        <a href="#" class="soc"></a>
+      </div>
+      <div class="ft-tags">
+        <span class="ft-tag">🇰🇬 Кыргызча</span>
+        <span class="ft-tag">🇷🇺 Русский</span>
+        <span class="ft-tag">🇬🇧 English</span>
+      </div>
+      <div class="ky-note" style="font-family:'DM Sans',sans-serif">Ө · Ң · Ү — кыргыз тили колдоосу</div>
+    </div>
+    <div>
+      <div class="ft-col-t"><span class="ru">Преподаватели</span><span class="ky">Мугалимдер</span><span class="en">Faculty</span></div>
+      <div class="ft-links">
+        <a href="#">1. Кочкорбаев Асылбек</a>
+        <a href="#">2. Диля Сулаймановна</a>
+        <a href="#">3. Ойчиев Эдзэн</a>
+        <a href="#">4. Бекзод Азимов</a>
+        <a href="#">5. Динара Нурланова</a>
+        <a href="#">6. Алишер Турсунов</a>
+        <a href="#">7. Гулзат Исаева</a>
+        <a href="#">8. Нурзат Рыскулова</a>
+        <a href="#">9. Эрик Жакыпов</a>
+        <a href="#">10. Айнура Абдыкадырова</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-col-t"><span class="ru">Разделы</span><span class="ky">Бөлүмдөр</span><span class="en">Sections</span></div>
+      <div class="ft-links">
+        <a href="#teachers"><span class="ru">Преподаватели</span><span class="ky">Мугалимдер</span><span class="en">Faculty</span></a>
+        <a href="#schedule"><span class="ru">Расписание</span><span class="ky">Расписание</span><span class="en">Schedule</span></a>
+        <a href="#achievements"><span class="ru">Достижения</span><span class="ky">Жетишкендиктер</span><span class="en">Awards</span></a>
+        <a href="#blog">Blog / Knowledge Hub</a>
+        <a href="#contact"><span class="ru">Контакты</span><span class="ky">Байланыш</span><span class="en">Contact</span></a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-col-t"><span class="ru">Контакты</span><span class="ky">Байланыш</span><span class="en">Contacts</span></div>
+      <div class="ft-contacts">
+        <span> <span class="ru">г. Джалал-Абад, ул. Ахунбаева 92</span><span class="ky">Жалал-Абад ш., Ахунбаев к. 92</span><span class="en">92 Ahunbayev St., Bishkek</span></span>
+        <span> +996 312 XXX XXX</span>
+        <span> info@innovative-college.kg</span>
+        <span> <span class="ru">Пн–Пт, 08:00–20:00</span><span class="ky">Дүй–Жум, 08:00–18:00</span><span class="en">Mon–Fri, 08:00–18:00</span></span>
+      </div>
+    </div>
+  </div>
+  <hr class="ft-divider">
+  <div class="ft-bottom">
+    <span class="ft-copy"> 2026 Innovation College of IT & Business, Jalal-Abad, Kyrgyzstan  <span class="ru">Все права защищены</span><span class="ky">Бардык укуктар корголгон</span><span class="en">All rights reserved</span></span>
+    <div class="ft-flag">🇰🇬 <span class="ru">Кыргыз Республикасы</span><span class="ky">Кыргыз Республикасы</span><span class="en">Kyrgyz Republic</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
