@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section id="profile">
+  <div class="section-label" >Образец карточки</div>
+  <h2 class="section-title reveal">Профиль преподавателя</h2>
+  <div class="profile-layout reveal">
+    <div>
+      <div class="profile-avatar">👨‍🏫</div>
+    </div>
+    <div class="profile-info">
+      <div class="profile-role">Доктор педагогических наук · Профессор</div>
+      <div class="profile-name">Иванов Иван Иванович</div>
+      <div class="profile-bio">Преподаватель кафедры математического анализа с более чем 20-летним педагогическим стажем. Автор более 50 научных публикаций в рецензируемых изданиях.</div>
+      <div class="info-rows">
+        <div class="info-row">
+          <span class="info-row-label">Должность</span>
+          <span class="info-row-value">Профессор кафедры</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row-label">Кафедра</span>
+          <span class="info-row-value">Математический анализ</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row-label">Стаж</span>
+          <span class="info-row-value">22 года</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row-label">Контакт</span>
+          <span class="info-row-value">ivanov@university.edu</span>
+        </div>
+      </div>
+      <div class="tags" style="margin-top:8px;">
+        <span class="tag" >Математика</span>
+        <span class="tag" >Статистика</span>
+        <span class="tag" >Машинное обучение</span>
+        <span class="tag" >Педагогика</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock content %}

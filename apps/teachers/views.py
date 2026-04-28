@@ -22,7 +22,8 @@ def all_teachers(request):
 
 
 def teacher_detail(request, pk):
-    teacher = get_object_or_404(Teacher, pk=pk) 
+    teacher = get_object_or_404(Teacher, pk=pk)
+    
     context = {
         'teacher': teacher,
     }
