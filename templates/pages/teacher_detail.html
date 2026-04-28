@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row mb-4">
+        <div class="col-md-4 text-center">
+            {% if teacher.photo %}
+                <img src="{{ teacher.photo.url }}" class="img-fluid rounded shadow" style="max-height: 400px; object-fit: cover;">
+            {% else %}
+                <img src="https://via.placeholder.com/400x500" class="img-fluid rounded shadow" alt="Фото отсутствует">
+            {% endif %}
+        </div>
+        <div class="col-md-8">
+            <h1 class="display-5 fw-bold">{{ teacher.full_name }}</h1>
+            <p class="lead text-primary">{{ teacher.role_ru }}</p>
+            <hr>
+            <div class="row">
+                <div class="col-sm-6">
+                    <p><strong>Кафедра:</strong> {{ teacher.department }}</p>
+                    <p><strong>Стаж:</strong> {{ teacher.experience }} лет</p>
+                    <p><strong>Кабинет:</strong> {{ teacher.room }}</p>
+                </div>
+                <div class="col-sm-6">
+                    <p><strong>Email:</strong> {{ teacher.email }}</p>
+                    <p><strong>Телефон:</strong> {{ teacher.phone }}</p>
+                    <p><strong>График:</strong> {{ teacher.schedule }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Подробная информация</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th style="width: 30%;">Образование</th>
+                                <td>{{ teacher.education }}</td>
+                            </tr>
+                            <tr>
+                                <th>Преподаваемые дисциплины</th>
+                                <td>{{ teacher.subjects }}</td>
+                            </tr>
+                            <tr>
+                                <th>Научные публикации</th>
+                                <td>{{ teacher.publications }} работы</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <a href="{% url 'index' %}" class="btn btn-secondary"> Назад к списку</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
